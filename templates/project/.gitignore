@@ -12,20 +12,59 @@
 .env.*
 .Renviron
 
+# renv: track renv.lock and renv/activate.R, not the installed packages
+renv/library/
+renv/local/
+renv/staging/
+
 # Never store project datasets in Git
 data/*
 !data/README.md
+
+# Individual records written by scripts (hand-check extracts, matched
+# samples, listings of units). Never tracked, whatever the file type.
+output/rowlevel/
+
+# Dataset file formats: not tracked anywhere in the repository. Aggregate
+# results are written as .csv or .json and are tracked.
+*.rds
+*.rda
+*.dta
+*.sav
+*.sas7bdat
+*.parquet
+*.feather
+*.fst
+
+# Diagnostic outputs may be regenerated
+output/diagnostics/*
+!output/diagnostics/.gitkeep
 
 # Temporary/cache material
 cache/
 tmp/
 temp/
-
-# Common temporary files
 *.log
 *.tmp
 *~
 
-# Diagnostic outputs may be regenerated
-output/diagnostics/*
-!output/diagnostics/.gitkeep
+# LaTeX build artifacts
+*.aux
+*.out
+*.toc
+*.bbl
+*.blg
+*.synctex.gz
+
+# Python bytecode
+__pycache__/
+*.pyc
+
+# Word lock files
+~$*
+
+# Obsidian settings, if a vault is opened inside the project
+.obsidian/
+
+# Claude Code personal settings
+.claude/settings.local.json

@@ -11,15 +11,25 @@ from which individual research projects are created.
   researcher preferences.
 * `templates/project/` — copied to create each new project.
 
-## Creating or migrating a project
+## Creating, migrating or upgrading a project
 
-* Starting fresh: follow `NEW_PROJECT.md`.
+* Starting fresh: follow `NEW_PROJECT.md` (it uses `tools/new_project.R`).
 * Bringing an existing project into this framework: follow
   `MIGRATE_PROJECT.md`.
+* Bringing a project created from an older template up to date: follow
+  `UPGRADE.md`.
 
 Each created project is its own, separate Git repository, initialized from
-`templates/project/`. Research data is never stored in Git — it lives outside
-the repository, under `RESEARCH_DATA_ROOT`.
+`templates/project/`. It is a copy: later changes to the template do not
+reach existing projects by themselves. Research data is never stored in Git —
+it lives outside the repository, under `RESEARCH_DATA_ROOT`.
+
+## Changing the framework
+
+* `CHANGELOG.md` — what changed in each version, and why.
+* `FRICTION_LOG.md` — problems and improvisations observed while using the
+  framework in real projects. A change to the template should trace back to
+  an entry there.
 
 ## For AI agents
 

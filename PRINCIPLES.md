@@ -1,6 +1,6 @@
 # AI-Mediated Research OS — Principles
 
-**Status:** Version 0.1
+**Status:** Version 0.2
 
 This framework is designed for research in which humans and AI systems collaborate throughout the research process. It is intended to be adaptable across disciplines, software, languages, publication formats, and AI providers.
 
@@ -41,8 +41,10 @@ Examples include:
 Agents should escalate decisions that could materially affect:
 
 * the research question;
+* hypotheses;
 * the estimand;
 * identification;
+* treatment and comparison definitions;
 * sample definition;
 * variable meaning;
 * statistical inference;
@@ -200,11 +202,15 @@ Consequential AI involvement should be documented sufficiently to understand:
 
 Full raw chat histories should not be the only source of this information.
 
+This record is internal to the project. How AI use is disclosed in public material follows the outlet's rules and the researcher's choice; that choice does not replace the internal record.
+
 ## 15. Privacy and Data Governance
 
 AI tools must respect confidentiality, institutional rules, data-use agreements, and legal restrictions.
 
 Restricted or confidential information must not be sent to external AI systems unless explicitly permitted.
+
+This covers what an AI system reads while it works — data files, printed records, row-level output — and not only what is stored or published. Each project states what its AI tools may see.
 
 ## 16. Incremental Complexity
 

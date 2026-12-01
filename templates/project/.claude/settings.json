@@ -1,0 +1,23 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./output/rowlevel/**)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  },
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Edit|Write|NotebookEdit|Grep|Glob|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "shell": "bash",
+            "command": "bash \"${CLAUDE_PROJECT_DIR}/.claude/hooks/data_guard.sh\""
+          }
+        ]
+      }
+    ]
+  }
+}
