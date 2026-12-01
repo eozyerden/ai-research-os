@@ -135,7 +135,16 @@ reading notes are to live in the repository (`literature/README.md` was
 copied in Step 1). Existing discovery and synthesis files stay where they
 are.
 
-### Step 9 — Tidy up
+### Step 9 — Replication notes
+
+Copy `REPLICATION.md` and fill in what is already known: the data sources
+and their terms (§2), the dataset list (§3), the scripts (§5), and the
+output map (§7) for every exhibit and number that the manuscript already
+reports. Take script names and output files from the run records and results
+memos, not from memory. Leave open what cannot be traced, and list it in the
+state file.
+
+### Step 10 — Tidy up
 
 * Delete `sessions/` if it is empty, and
   `.research-os/templates/CHECKPOINT_TEMPLATE.md`.

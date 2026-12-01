@@ -10,6 +10,7 @@ This file holds what is stable about the project. It changes rarely.
 * Where the project stands and what comes next: `STATE.md`.
 * Designs and analysis plans: `plans/`.
 * Decisions: `decisions/DECISIONS.md`.
+* Data sources, programs and the output map: `REPLICATION.md`.
 * Rules for AI agents: `AGENTS.md`.
 
 ---

@@ -117,6 +117,7 @@ Keep visible what was fixed before results were seen and what came after.
 | Designs and analysis plans | `plans/` | Committed before the analysis they govern |
 | Results memos and research notes | `research/` | Point to outputs; do not restate numbers from memory |
 | Reviews and checks | `verification/` | One file per review |
+| Data sources, programs, and which script produces each exhibit and number | `REPLICATION.md` | Add the row when a dataset, script or exhibit is added |
 | Consequential AI involvement | `ai_usage/LOG.md` | One row per piece of work |
 
 Dated files are named `YYYY-MM-DD-short-name.md`. Record templates are in

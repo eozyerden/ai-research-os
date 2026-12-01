@@ -63,7 +63,7 @@ exists. It does not commit, create a remote, or push.
 
 If R is not available, do the same steps by hand: copy the template, replace
 the four `{{...}}` placeholders in `PROJECT.md`, `STATE.md`, `WORKLOG.md`,
-`README.md` and `R/00_setup.R`, run `git init`, then
+`REPLICATION.md`, `README.md` and `R/00_setup.R`, run `git init`, then
 `git config core.hooksPath .githooks`.
 
 ## 5. Fill In PROJECT.md and STATE.md
@@ -77,7 +77,8 @@ the researcher's explicit answer:
 
 Write the opening `STATE.md`: where things stand, unresolved setup questions,
 next actions. Complete the first entry of `WORKLOG.md`, which the script has
-dated.
+dated. If data sources are already known, enter them in `REPLICATION.md`
+§2.3; that file is kept from the first day, not written at submission.
 
 Do not invent unknown scientific information. Use `undecided`, `unverified`
 or `not yet defined`. Keep both files short.

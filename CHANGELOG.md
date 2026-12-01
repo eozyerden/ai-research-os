@@ -60,6 +60,21 @@ addresses are listed in `FRICTION_LOG.md`.
 * **`tr_key()`** for joins on Turkish text.
 * **`.Renviron.example`**, and `renv` instructions in `R/README.md`.
 
+### Replication
+
+* **`REPLICATION.md` is part of the project from the first day.** It is the
+  README of the future replication package: data availability, provenance
+  and rights, dataset list, computational requirements with run time,
+  description of programs, instructions to replicators, a map from every
+  table, figure and quoted number to its script and output file, a section
+  for restricted data, and data citations. These are the elements the AEA
+  Data and Code Availability Policy requires; assembling them at submission
+  means reconstructing them from memory.
+* **Run logs stay untracked.** The console log of a script that reads
+  individual records can contain them, and the pre-commit check does not
+  look inside files. The tracked evidence of a run is `run_info.json`; the
+  master run log is produced, and read, when the package is assembled.
+
 ### Chronology
 
 * **Design before outcome, `post_result_` after.** The rule and the file-name

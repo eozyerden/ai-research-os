@@ -5,7 +5,8 @@ template (version {{RESEARCH_OS_VERSION}}).
 
 Start with `PROJECT.md` (what the project is) and `STATE.md` (where it
 stands). `WORKLOG.md` is the dated record of what was tried, what worked and
-what failed. AI agents start with `AGENTS.md`.
+what failed. `REPLICATION.md` is the README of the future replication
+package, kept current from the first day. AI agents start with `AGENTS.md`.
 
 ## Folder map
 

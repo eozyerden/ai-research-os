@@ -42,5 +42,8 @@ Read the licence or data-use terms and record in `PROJECT.md` §3 what they
 require, then set the AI data access level there. What applies until that is
 done is in `AGENTS.md` §5.
 
+Enter each data source in `REPLICATION.md` §2.3 on the day it is obtained:
+where it came from, on what terms, and how someone else would get it.
+
 Confidential or restricted data may require a different storage arrangement
 defined by the individual project.
