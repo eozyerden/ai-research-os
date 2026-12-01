@@ -1,0 +1,9 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./output/rowlevel/**)",
+      "Read(./.env)",
+      "Read(./.env.*)"
+    ]
+  }
+}

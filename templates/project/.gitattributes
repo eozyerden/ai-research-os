@@ -1,0 +1,12 @@
+# Same line endings on macOS and Windows, so that a script has the same hash
+# on every computer.
+* text=auto eol=lf
+
+# Never treated as text
+*.docx binary
+*.xlsx binary
+*.pptx binary
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary

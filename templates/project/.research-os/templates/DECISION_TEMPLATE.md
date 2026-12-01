@@ -1,8 +1,9 @@
 # Research Decision Record
 
-**Decision ID:** [YYYY-MM-DD-short-name]
+**Decision ID:** [D-number from `decisions/DECISIONS.md`]
 **Date:** [YYYY-MM-DD]
 **Status:** [PROPOSED / APPROVED / REVISED / REJECTED / SUPERSEDED]
+**Timing:** [before results / after results / n.a.]
 **Decision owner:** Researcher
 
 ## Decision

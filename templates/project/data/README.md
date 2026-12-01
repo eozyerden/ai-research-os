@@ -8,10 +8,12 @@ The default external location is:
 
 Expected external structure:
 
+```text
 raw/
 intermediate/
 external/
 generated/
+```
 
 ## Rules
 
@@ -20,8 +22,25 @@ generated/
 - `external/` contains supplementary data obtained from external sources.
 - `generated/` contains temporary or easily reproducible data products.
 
-Large datasets should not be copied into this Git repository.
+Project code reaches these folders through `data_path()` in `R/00_setup.R`,
+which reads `RESEARCH_DATA_ROOT`. No Mac or Windows paths in code.
 
-Project code should locate the external data directory through `RESEARCH_DATA_ROOT` rather than hard-coded Mac or Windows paths.
+## What may enter the repository
 
-Confidential or restricted data may require a different storage arrangement defined by the individual project.
+- Aggregate results (tables of counts and estimates) are written under
+  `output/` and tracked.
+- Individual records, in any form, are written only under `output/rowlevel/`,
+  which Git ignores.
+- A small public aggregate file may be tracked under `data/` if the
+  researcher decides so. That takes two entries, each with a comment giving
+  the reason: an exception in `.gitignore` and a line in
+  `.githooks/data-exceptions`.
+
+## Before the first analysis
+
+Read the licence or data-use terms and record in `PROJECT.md` §3 what they
+require, then set the AI data access level there. Until that is done the
+level is `AGGREGATE_ONLY`.
+
+Confidential or restricted data may require a different storage arrangement
+defined by the individual project.

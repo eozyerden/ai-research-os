@@ -1,0 +1,11 @@
+# Files that the pre-commit check should let through, one path or glob
+# pattern per line. Add a comment above each entry saying what the file is
+# and why it may be tracked (for example: small, public, aggregate).
+#
+# A pattern is matched against the path from the repository root, and *
+# also matches across folders. Examples:
+#
+#   data/external/agency-name/*.xlsx
+#   manuscript/legacy/thesis.pdf
+#
+# Tracking a file under data/ also needs a matching exception in .gitignore.

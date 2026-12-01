@@ -1,0 +1,136 @@
+# Upgrading an Existing Project
+
+A project is a copy of the template taken on the day it was created. A new
+template version changes nothing in an existing project. This procedure
+brings a project up to date, one step at a time.
+
+Nothing here is mandatory. Each step stands on its own; adopt the ones that
+solve a problem the project actually has. Do every step in its own commit so
+that it can be reviewed and undone.
+
+## Before starting
+
+1. Commit or stash all work in progress and push. Upgrade from a clean
+   working tree.
+2. Read the `CHANGELOG.md` entries newer than the version recorded in the
+   project's `PROJECT.md`.
+3. Do not upgrade in the days before a submission. No step below changes a
+   result, but a deadline is the wrong time to change habits.
+
+## What must not be touched
+
+* **Scripts that have produced reported results.** Their hashes are recorded
+  in results memos and run records. Do not edit them to use `00_setup.R` or
+  `R/lib/`. New conventions apply to scripts written from now on.
+* **Anything belonging to a tagged or submitted version.**
+* **Existing outputs, plans and reviews.** They are the record.
+
+## 0.1 → 0.2
+
+Ordered from cheapest to most involved. Paths on the left are in
+`templates/project/` of this repository.
+
+### Step 1 — Agent instructions (about ten minutes)
+
+Replace the project's `AGENTS.md` and `CLAUDE.md` with the new ones.
+
+Then make three things true, because the new instructions rely on them:
+
+* **A state file exists under the name the instructions use.** If the project
+  already keeps its current state in a file with another name, either rename
+  it to `STATE.md` or change the file name in `AGENTS.md` §2 and §11 and
+  `CLAUDE.md` §3. Do not keep two state files.
+* **`PROJECT.md` carries the settings the instructions read**: the AI data
+  access level (Step 2) and the commit setting (new template `PROJECT.md`
+  §6). Adding these few lines to the existing file is enough; rewriting the
+  whole file is optional.
+* **Project-specific rules survive.** If the old `CLAUDE.md` or the state
+  file contains standing instructions of the researcher's own (wording
+  rules, build rules, what may be named in public material), move them to
+  `PROJECT.md` §7 "Project-Specific Overrides" before replacing the files.
+
+### Step 2 — AI data access level (a decision, not a file change)
+
+Read the data's licence or data-use terms if that has not been done. Record
+in `PROJECT.md` what they require, and set the level: `FULL`,
+`AGGREGATE_ONLY` or `NONE` (new template `PROJECT.md` §3; behaviour in
+`AGENTS.md` §5). Enter the decision in the decision register.
+
+If scripts already write individual records somewhere under `output/`, add
+those paths to `.gitignore` if they are not there, and write new ones under
+`output/rowlevel/`.
+
+### Step 3 — State file discipline
+
+If the state file has grown by stacking dated sections, rewrite it once into
+the shape of the template's `STATE.md`: one description of the present, each
+fact stated once. The old version stays in Git history. While doing this,
+check every "still open" item against the plans and the decision register;
+stacked sections tend to list as open what was decided later.
+
+### Step 4 — Decision register
+
+Create `decisions/DECISIONS.md` from the template and index the decisions the
+project has already taken, one row each, pointing to where the reasoning is.
+Do not move or rewrite the reasoning. Fill in the timing column (before or
+after results) from the Git history, not from memory.
+
+### Step 5 — AI usage log
+
+Copy `ai_usage/README.md` and `ai_usage/LOG.md`. Start the log today. For
+past work, add rows only where the Git history or existing review files show
+what was done; do not reconstruct from memory. Draft the AI-use statement for
+the paper in the same file.
+
+### Step 6 — Guards
+
+Copy `.githooks/` and `.gitattributes`, and merge the new lines of the
+template `.gitignore` into the project's own (keep the project's existing
+exceptions).
+
+* Run `git config core.hooksPath .githooks` on every computer that has a
+  clone.
+* Files under `data/` that the project already tracks on purpose need a line
+  in `.githooks/data-exceptions`, or the next commit that touches them is
+  refused.
+* `.gitattributes` changes how line endings are stored. Apply it with
+  `git add --renormalize .` in a commit that contains nothing else. On a
+  project developed on one operating system this commit is usually empty or
+  small. If scripts whose hashes are recorded change in that commit, undo it
+  and leave `.gitattributes` out: recorded hashes take priority.
+
+### Step 7 — R conventions for new code
+
+Copy `R/00_setup.R` (set `PROJECT_ID` in it), `R/run_all.R`,
+`R/_script_template.R`, `R/README.md`, `R/lib/README.md` and
+`.Renviron.example`.
+
+* New scripts start from `_script_template.R`.
+* If the project keeps scripts in subfolders, `run_all.R` does not see them;
+  adjust its folder or run scripts individually.
+* When a new pipeline or a new version of the analysis is started, that is
+  the moment to move the shared functions into `R/lib/` — as part of the new
+  scripts, never by editing the frozen ones.
+* If the project already writes its own run records, keep them; the template
+  only standardizes what such a record contains.
+* Set up `renv` (`R/README.md`) at the start of the next analysis phase.
+
+### Step 8 — Literature
+
+Copy `literature/README.md`, `READING_CODES.md` and
+`zotero-note-template.md` if the project's reading notes are to live in the
+repository. Existing discovery and synthesis files stay where they are.
+
+### Step 9 — Tidy up
+
+* Delete `sessions/` and `.research-os/templates/CHECKPOINT_TEMPLATE.md` if
+  they were never used.
+* Add the project `README.md` from the template and adjust its folder map to
+  the folders the project really has.
+* Change the "Research OS version" line in `PROJECT.md` to the new version,
+  and list the steps that were skipped under "Project-Specific Overrides".
+
+## After upgrading
+
+Note in `FRICTION_LOG.md` of this repository anything in the upgrade that did
+not fit the project. That is how the next version gets better.

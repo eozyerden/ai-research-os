@@ -2,169 +2,114 @@
 
 This procedure creates a new project using the AI-Mediated Research OS.
 
-The objective is to minimize manual configuration while preserving explicit researcher control over important project settings.
+The mechanical steps are done by a script, so that they come out the same
+every time. The agent's job is to gather the information, run the script, and
+help the researcher fill in the two files that need judgment.
 
 ## 1. Gather Minimum Project Information
 
-Before creating files, determine:
+Before creating anything, determine:
 
 * working project title;
 * short project ID;
-* research type;
-* primary output;
+* research type and primary output;
 * field/subfield;
-* current research stage;
-* working language;
-* expected manuscript language;
-* manuscript format if known;
-* target journal/outlet if known;
+* working language and expected manuscript language;
+* manuscript format and target outlet, if known;
 * primary statistical software;
-* data sensitivity;
-* execution mode.
+* data sensitivity, and whether the data comes with licence or data-use
+  terms;
+* execution mode, and whether the agent or the researcher commits.
 
-Do not require information that is genuinely unknown at project creation.
-
-Use `undecided` where appropriate.
+Do not require information that is genuinely unknown at project creation. Use
+`undecided` where appropriate.
 
 ## 2. Confirm the Project ID
 
-Propose a short filesystem-safe project ID.
+Propose a short filesystem-safe project ID: lowercase letters, digits and
+hyphens, for example `municipal-debt` rather than
+`My New Municipal Debt Research Project 2026`.
 
-Example:
+The researcher approves or modifies the proposed ID.
 
-`municipal-debt`
+## 3. Check the Two Locations
 
-rather than:
+The computer must define:
 
-`My New Municipal Debt Research Project 2026`
+* `RESEARCH_PROJECTS_ROOT` — the new repository goes in
+  `RESEARCH_PROJECTS_ROOT/<PROJECT_ID>/`;
+* `RESEARCH_DATA_ROOT` — external data goes in
+  `RESEARCH_DATA_ROOT/<PROJECT_ID>/`.
 
-The researcher should approve or modify the proposed ID.
+Neither folder may sit inside a file-sync service such as iCloud Drive,
+OneDrive or Dropbox when it holds a Git repository (`IMPLEMENTATION.md` §7).
 
-## 3. Determine Local Locations
+## 4. Run the Script
 
-Use:
+From this framework repository:
 
-`RESEARCH_PROJECTS_ROOT`
+```text
+Rscript tools/new_project.R <project-id> "Project title"
+```
 
-for the local Git repository.
+For confidential or restricted data, add `--no-data-dirs`: the external data
+folders are then not created until the storage arrangement has been agreed.
 
-Use:
+The script copies `templates/project/`, fills in the project ID, title,
+creation date and the Research OS version, creates the data folders
+(`raw/`, `intermediate/`, `external/`, `generated/`), runs `git init`, and
+enables the pre-commit check. It refuses to touch a folder that already
+exists. It does not commit, create a remote, or push.
 
-`RESEARCH_DATA_ROOT`
+If R is not available, do the same steps by hand: copy the template, replace
+the four `{{...}}` placeholders in `PROJECT.md`, `STATE.md`, `README.md` and
+`R/00_setup.R`, run `git init`, then `git config core.hooksPath .githooks`.
 
-for external project data.
+## 5. Fill In PROJECT.md and STATE.md
 
-Do not hard-code machine-specific absolute paths in project files.
+Fill in `PROJECT.md` from the information gathered in step 1. Two fields need
+the researcher's explicit answer:
 
-Expected locations:
+* **AI data access level** (§3). If the data is licensed or confidential, or
+  its terms have not been read yet, the level is `AGGREGATE_ONLY`.
+* **Commits** (§6).
 
-`RESEARCH_PROJECTS_ROOT/<PROJECT_ID>/`
+Write the opening `STATE.md`: where things stand, unresolved setup questions,
+next actions.
 
-and:
+Do not invent unknown scientific information. Use `undecided`, `unverified`
+or `not yet defined`. Keep both files short.
 
-`RESEARCH_DATA_ROOT/<PROJECT_ID>/`
+If consequential decisions already exist, enter them in
+`decisions/DECISIONS.md`.
 
-## 4. Create the Project Repository
+## 6. First Commit
 
-Copy the contents of:
+1. Inspect the created files.
+2. Stage them and commit: `Initialize <PROJECT_ID> research project`.
 
-`templates/project/`
+Do not create or publish a GitHub remote, and do not push, without the
+researcher's authorization. When a remote is created it is private unless the
+researcher says otherwise.
 
-into:
+## 7. Report Completion
 
-`RESEARCH_PROJECTS_ROOT/<PROJECT_ID>/`
-
-Do not modify the original template when creating an individual project.
-
-Initialize the new project directory as its own Git repository.
-
-Do not create or publish a GitHub remote unless the researcher authorizes it.
-
-## 5. Create External Data Directories
-
-For projects using the default external-data architecture, create:
-
-`RESEARCH_DATA_ROOT/<PROJECT_ID>/raw/`
-
-`RESEARCH_DATA_ROOT/<PROJECT_ID>/intermediate/`
-
-`RESEARCH_DATA_ROOT/<PROJECT_ID>/external/`
-
-`RESEARCH_DATA_ROOT/<PROJECT_ID>/generated/`
-
-Do not create these directories automatically for confidential or restricted projects until the approved storage arrangement has been confirmed.
-
-## 6. Populate PROJECT.md
-
-Replace the relevant placeholders in `PROJECT.md` using the information collected from the researcher.
-
-Do not invent unknown scientific information.
-
-Use explicit statuses such as:
-
-* `undecided`;
-* `unverified`;
-* `not yet defined`.
-
-Record the current Research OS commit hash (or tag) in the **Research OS
-version** field, so the project can later identify which version of the
-framework it was created from.
-
-The initial `PROJECT.md` should remain concise.
-
-## 7. Preserve Template Separation
-
-Do not copy researcher-specific machine paths into the project.
-
-Do not copy raw datasets into the Git repository.
-
-Do not convert temporary task instructions into permanent project rules.
-
-Project-specific requirements belong in `PROJECT.md` or appropriate project artifacts.
-
-## 8. Initialize Git
-
-After project creation:
-
-1. inspect the created files;
-2. initialize Git;
-3. stage the initial project structure;
-4. prepare an initial commit.
-
-Recommended initial commit message:
-
-`Initialize <PROJECT_ID> research project`
-
-Do not push to GitHub without researcher authorization.
-
-## 9. Create Initial Project State
-
-Create an initial session/checkpoint record describing:
-
-* project creation;
-* known current state;
-* unresolved setup questions;
-* immediate next actions.
-
-If consequential scientific decisions already exist, create decision records as appropriate.
-
-## 10. Report Completion
-
-When initialization is complete, report:
+Report:
 
 * local repository location;
 * external data location;
 * Git status;
-* project language;
-* manuscript format;
-* execution mode;
+* project language and manuscript format;
+* AI data access level and execution mode;
 * unresolved setup issues;
 * recommended next action.
 
-Do not overwhelm the researcher with implementation details unless something requires attention.
+Do not overwhelm the researcher with implementation details unless something
+requires attention.
 
 ## Core Rule
 
 Project initialization should reduce administrative burden.
 
-Ask only questions required to create a safe and usable project. Unknown research details can be developed collaboratively after initialization.
+Ask only the questions required to create a safe and usable project. Unknown
+research details can be developed collaboratively after initialization.

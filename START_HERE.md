@@ -13,8 +13,8 @@ Three layers:
 * `templates/project/` — copied to create each project. Never edit it while
   creating one.
 
-`NEW_PROJECT.md` and `MIGRATE_PROJECT.md` are procedures to execute, not
-background reading.
+`NEW_PROJECT.md`, `MIGRATE_PROJECT.md` and `UPGRADE.md` are procedures to
+execute, not background reading.
 
 ## If you are an AI agent
 
@@ -23,20 +23,27 @@ Read in this order, stopping when you have what the task requires:
 1. `PRINCIPLES.md`
 2. `researcher/PROFILE.md`
 3. `IMPLEMENTATION.md`
-4. `NEW_PROJECT.md` (new project) or `MIGRATE_PROJECT.md` (existing project)
+4. `NEW_PROJECT.md` (new project), `MIGRATE_PROJECT.md` (existing project) or
+   `UPGRADE.md` (project made from an older template)
 
-When working inside a project rather than on this framework, that project's
-`PROJECT.md` is the current-state document, and its `CLAUDE.md` or `AGENTS.md`
-governs your behaviour. Read those first, then the most recent artifacts in
-`sessions/`, `plans/`, `decisions/`, and `verification/`.
+## Inside a project
+
+A project is self-contained: it does not include this repository, and its
+files do not refer to files here. When working inside a project, read:
+
+1. the project's `AGENTS.md` — the rules for every agent (`CLAUDE.md` imports
+   it and adds the Project Steward role);
+2. `PROJECT.md` — the stable configuration;
+3. `STATE.md` — where the project stands, and the documents it names as
+   authoritative.
 
 ## Authority
 
 The researcher is the final scientific decision-maker. Technical work is
 normally delegated; consequential scientific choices are escalated.
 
-The boundary is defined in `PRINCIPLES.md` §2 and in each project's
-`CLAUDE.md` §4. Read them rather than inferring the line.
+The boundary is defined in `PRINCIPLES.md` §2 and, inside a project, in
+`AGENTS.md` §3. Read them rather than inferring the line.
 
 ## Durable memory
 
@@ -50,7 +57,8 @@ Record material disagreements rather than resolving them silently.
 ## Data
 
 Research data lives outside Git, under `RESEARCH_DATA_ROOT`. Raw data is
-immutable. See `PRINCIPLES.md` §15 and `templates/project/data/README.md`.
+immutable. What an AI agent may see is set per project. See `PRINCIPLES.md`
+§15 and `templates/project/data/README.md`.
 
 ## Git rhythm
 

@@ -42,7 +42,7 @@ Unknown items may remain `undecided` or `unverified`.
 
 ## 3. Create a Clean Research OS Project
 
-Create a new project from `templates/project/` using the normal Research OS structure.
+Create a new project from `templates/project/` using the normal Research OS structure (`tools/new_project.R`; see `NEW_PROJECT.md`).
 
 Use:
 
@@ -82,13 +82,7 @@ Do not infer provenance solely from filenames or timestamps.
 
 Create a migration inventory artifact under:
 
-`research/`
-
-or:
-
-`sessions/`
-
-as appropriate.
+`research/migration/`
 
 ## 5. Classify Source Files
 
@@ -301,9 +295,9 @@ The updated manuscript should draw only on verified current analysis when report
 
 If the old work exists in another language, preserve its substantive content while allowing the new manuscript language and format to differ.
 
-## 17. Initial Migration Checkpoint
+## 17. Initial Migration State
 
-Create a checkpoint recording:
+Write the project's `STATE.md` so that it records:
 
 * original project location;
 * new Research OS project location;

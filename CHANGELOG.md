@@ -1,0 +1,89 @@
+# Changelog
+
+Each version lists what changed in the template and why. Projects are copies
+of the template: a new version does not change an existing project. To adopt
+changes in an existing project, follow `UPGRADE.md`.
+
+## 0.2 — 2026-12-01
+
+Based on a review of the template after three months of use. The gaps it
+addresses are listed in `FRICTION_LOG.md`.
+
+### Project state
+
+* **`PROJECT.md` now holds only stable configuration; the new `STATE.md`
+  holds the current state.** One long file mixing both does not stay
+  current.
+* **`STATE.md` is rewritten in place, never appended to.** Stacked dated
+  status sections drift apart.
+* **Decisions are one register, `decisions/DECISIONS.md`**, with long
+  reasoning kept in plans. One file per decision is more bookkeeping than
+  real work sustains.
+* **`sessions/` and the checkpoint template are removed.** `STATE.md` does
+  that job.
+* **New project `README.md`** with a folder map, the steps for a new
+  computer, and the session rhythm.
+
+### Agent instructions
+
+* **`AGENTS.md` is the single source of the rules; `CLAUDE.md` imports it**
+  and adds only the Project Steward role. The escalation list existed in five
+  places and the verification order in three, with differences.
+* **The project is self-contained.** Template files no longer refer to
+  `PRINCIPLES.md` or `PROFILE.md`, which are not copied into a project.
+* **The instructions now name the folders** for record templates and for the
+  AI usage log.
+* **Commit and push authority is one setting** in `PROJECT.md` §6.
+
+### Code
+
+* **`R/00_setup.R`, `R/lib/`, `R/run_all.R`, `R/_script_template.R`,
+  `R/README.md`.** The template shipped an empty `R/` folder, which
+  invites copying shared functions from script to script.
+* **Run records are part of the template**: `run_start()`, `check()`,
+  `run_finish()` write `run_info.json` (hashes, commit, versions, design
+  document, checks).
+* **`tr_key()`** for joins on Turkish text.
+* **`.Renviron.example`**, and `renv` instructions in `R/README.md`.
+
+### Chronology
+
+* **Design before outcome, `post_result_` after.** The rule and the file-name
+  prefix are now in `AGENTS.md` §8 and `R/README.md`; the decision register
+  records whether a decision came before or after results.
+
+### Data and AI
+
+* **AI data access level** (`FULL`, `AGGREGATE_ONLY`, `NONE`) in `PROJECT.md`
+  §3, with the behaviour for each in `AGENTS.md` §5. Keeping data out of Git
+  did not address what an agent sees when code runs.
+* **`output/rowlevel/`** is the only place for individual records; ignored by
+  Git and denied to Claude Code's file reader in `.claude/settings.json`.
+* **Pre-commit check** (`.githooks/pre-commit`) refuses data folders, dataset
+  file formats and large files; researcher-approved exceptions are listed in
+  `.githooks/data-exceptions`.
+* **`.gitignore`** also covers dataset formats, LaTeX and Python build files,
+  `renv` libraries and Obsidian settings. **`.gitattributes`** fixes line
+  endings so that script hashes agree across macOS and Windows.
+* **`ai_usage/LOG.md`** replaces the empty folder, and `ai_usage/README.md`
+  separates the internal record from what appears in public material.
+
+### Literature
+
+* **`literature/README.md`** defines the gate as the `status` field of each
+  note, and **`READING_CODES.md`** and **`zotero-note-template.md`** give it a
+  working mechanism.
+
+### Framework
+
+* **`tools/new_project.R`** performs the mechanical steps of project
+  creation; `NEW_PROJECT.md` is rewritten around it.
+* **`UPGRADE.md`**, **`FRICTION_LOG.md`** and this changelog are new.
+* `PRINCIPLES.md` §2 and §14, `IMPLEMENTATION.md`, `MIGRATE_PROJECT.md` and
+  `researcher/PROFILE.md` are brought in line with the above.
+
+## 0.1 — 2026-08-27 to 2026-09-02
+
+Initial version: principles, researcher profile, current implementation,
+project template, record templates, new-project and migration procedures,
+agent entry points.

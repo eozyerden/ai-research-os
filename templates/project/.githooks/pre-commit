@@ -1,0 +1,87 @@
+#!/usr/bin/env bash
+#
+# Refuses a commit that would add research data to the repository.
+#
+# Enable once per clone:   git config core.hooksPath .githooks
+#
+# A commit is refused when a staged file
+#   1. lies under data/ (other than a README) or under output/rowlevel/;
+#   2. is in a dataset format (.rds .rda .RData .dta .sav .sas7bdat
+#      .parquet .feather .fst);
+#   3. is larger than the size limit (default 5000 KB; change with
+#      git config researchos.maxfilekb <KB>).
+#
+# Exceptions the researcher has decided on (for example a small public
+# aggregate download that should be tracked) are listed in
+# .githooks/data-exceptions, one path or glob pattern per line. A file that
+# matches a line there is not checked.
+
+max_kb=$(git config --get researchos.maxfilekb)
+case "$max_kb" in
+  ''|*[!0-9]*) max_kb=5000 ;;
+esac
+
+root=$(git rev-parse --show-toplevel)
+exceptions=()
+if [ -f "$root/.githooks/data-exceptions" ]; then
+  while IFS= read -r line || [ -n "$line" ]; do
+    line="${line%$'\r'}"
+    case "$line" in ''|'#'*) continue ;; esac
+    exceptions+=("$line")
+  done < "$root/.githooks/data-exceptions"
+fi
+
+is_exception() {
+  local pattern
+  for pattern in "${exceptions[@]}"; do
+    # shellcheck disable=SC2053
+    if [[ "$1" == $pattern ]]; then return 0; fi
+  done
+  return 1
+}
+
+problems=0
+
+while IFS= read -r -d '' f; do
+  if [ "${#exceptions[@]}" -gt 0 ] && is_exception "$f"; then continue; fi
+
+  lower=$(printf '%s' "$f" | tr '[:upper:]' '[:lower:]')
+  reason=""
+
+  case "$f" in
+    data/README.md|data/*/README.md) ;;
+    data/*)            reason="lies under data/ (datasets stay outside Git)" ;;
+    output/rowlevel/*) reason="lies under output/rowlevel/ (individual records)" ;;
+  esac
+
+  if [ -z "$reason" ]; then
+    case "$lower" in
+      *.rds|*.rda|*.rdata|*.dta|*.sav|*.sas7bdat|*.parquet|*.feather|*.fst)
+        reason="is a dataset file format" ;;
+    esac
+  fi
+
+  if [ -z "$reason" ]; then
+    bytes=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+    kb=$(( (bytes + 1023) / 1024 ))
+    if [ "$kb" -gt "$max_kb" ]; then
+      reason="is ${kb} KB (limit ${max_kb} KB)"
+    fi
+  fi
+
+  if [ -n "$reason" ]; then
+    [ "$problems" -eq 0 ] && echo "Commit refused by .githooks/pre-commit:" >&2
+    echo "  $f  $reason" >&2
+    problems=$((problems + 1))
+  fi
+done < <(git -c core.quotepath=off diff --cached --name-only -z --diff-filter=AM)
+
+if [ "$problems" -gt 0 ]; then
+  echo "" >&2
+  echo "Unstage with:  git restore --staged <file>" >&2
+  echo "If the researcher has decided the file belongs in the repository, add" >&2
+  echo "its path to .githooks/data-exceptions (with a comment saying why)." >&2
+  exit 1
+fi
+
+exit 0

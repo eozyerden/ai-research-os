@@ -1,6 +1,6 @@
 # AI-Mediated Research OS — Current Implementation
 
-**Status:** Version 0.1
+**Status:** Version 0.2
 
 This document records the current implementation choices of the Research OS.
 
@@ -46,7 +46,7 @@ R is used for:
 
 The researcher may choose to execute important R scripts manually on the local computer even when an AI agent generated the code.
 
-Package-environment reproducibility will later be handled using **renv** or an equivalent system.
+Package-environment reproducibility is handled with **renv**, set up per project once its first analysis script exists (see the project's `R/README.md`). Each run also records its package versions in `run_info.json`.
 
 ### Cross-Platform R Execution
 
@@ -296,7 +296,7 @@ Normal switching procedure:
 5. pull the latest changes;
 6. continue working.
 
-The same active Git repository should not normally be synchronized directly through Google Drive or another file-sync service.
+The same active Git repository should not normally be synchronized directly through Google Drive or another file-sync service. This includes folders the operating system syncs on its own, such as a Desktop or Documents folder kept in iCloud Drive or OneDrive.
 
 ### Researcher checkpoints
 
@@ -310,6 +310,8 @@ Agents should prompt the researcher explicitly at four points:
 A project must not be edited on two machines without synchronizing between them first.
 
 `pull.ff only` is recommended so divergence fails loudly instead of merging silently.
+
+Whether the agent or the researcher makes commits is a project setting (`PROJECT.md` §6). Pushing always waits for the researcher's go-ahead.
 
 ---
 
@@ -374,6 +376,10 @@ These do not necessarily need cloud synchronization.
 
 Individual projects may modify this structure.
 
+### AI access to data
+
+Keeping data out of Git does not decide what an AI agent sees: when an agent runs code or opens output, whatever is displayed is sent to the AI provider. Each project therefore sets an AI data access level in `PROJECT.md` §3 (`FULL`, `AGGREGATE_ONLY` or `NONE`), after the data's licence or data-use terms have been read. Output that contains individual records is written only under the project's `output/rowlevel/`, which Git ignores.
+
 ---
 
 ## 10. Cross-Platform File Paths
@@ -402,7 +408,7 @@ The Mac and Windows computers may point this variable to different local locatio
 
 R projects should then access data using the common variable rather than machine-specific paths.
 
-This configuration will be introduced when the first project template is implemented.
+The project template implements this in `R/00_setup.R`: `data_path()` reads the variable and stops with an error when it is not set. `.Renviron.example` in the template shows how to define it on each computer.
 
 ---
 
@@ -427,6 +433,8 @@ The current policy is:
 3. Zotero holds the canonical library and reading notes;
 4. researcher-reviewed notes form the trusted literature corpus;
 5. AI may synthesize and critique this trusted corpus.
+
+Reading notes are exported from Zotero to Markdown, one file per paper (currently with the Zotero Integration plugin of Obsidian), into the project's `literature/trusted/`. A note belongs to the trusted corpus when its `status` field says `read`. The reading codes and the export template are part of the project template.
 
 Elicit, Litmaps, Scite, or similar tools may be added when a project creates a concrete need.
 

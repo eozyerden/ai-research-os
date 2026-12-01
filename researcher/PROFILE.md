@@ -114,8 +114,8 @@ AI should be used extensively for verification.
 Preferred hierarchy:
 
 * deterministic computational checks where possible;
-* AI technical review;
-* independent AI review for important outputs;
+* independent implementation for important results;
+* independent AI review (fresh context or a different model);
 * researcher review for scientifically consequential conclusions.
 
 Human attention should be concentrated on high-value scientific checks rather than manually rechecking every mechanical operation.

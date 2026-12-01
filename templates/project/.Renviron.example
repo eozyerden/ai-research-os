@@ -1,0 +1,11 @@
+# Copy these lines into your user-level .Renviron and adjust the paths.
+# Open it from R with:  file.edit("~/.Renviron")   then restart R.
+#
+# Do not commit a real .Renviron; it is ignored by Git because the paths
+# differ on every computer.
+
+# Folder that contains one data folder per project (<root>/<project-id>/raw, ...)
+RESEARCH_DATA_ROOT=/path/to/ResearchData
+
+# Folder that contains the project repositories
+RESEARCH_PROJECTS_ROOT=/path/to/Research/Projects
