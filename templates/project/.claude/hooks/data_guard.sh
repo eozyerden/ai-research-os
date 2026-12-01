@@ -56,7 +56,8 @@
 # Portability: bash 3.2 or later; the only other programs used are cat and
 # pwd. On Windows it runs in Git Bash, which comes with Git for Windows. The
 # locale is fixed to C so that letter case is folded the same way on every
-# computer (a Turkish locale folds I to dotless i). Folder names are compared
+# computer (in a Turkish locale some systems fold I to dotless i). Folder
+# names are compared
 # as the file system spells them, so a path typed with composed or decomposed
 # letters (ş as one character or as s plus cedilla) is recognised either way.
 

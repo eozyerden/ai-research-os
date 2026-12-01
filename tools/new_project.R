@@ -8,6 +8,13 @@
 #   RESEARCH_PROJECTS_ROOT   the new repository is created in <root>/<project-id>/
 #   RESEARCH_DATA_ROOT       data folders are created in <root>/<project-id>/
 #
+# R reads the user's .Renviron at startup, and values found there replace
+# variables given on the command line. To create a project somewhere else
+# (for example a throw-away project in a temporary folder), start R without
+# that file:
+#   RESEARCH_PROJECTS_ROOT=... RESEARCH_DATA_ROOT=... \
+#     Rscript --no-environ tools/new_project.R <project-id>
+#
 # What it does: copies the template, fills in the project ID, title, date and
 # Research OS version, creates the external data folders, runs `git init` and
 # enables the pre-commit check. It does not commit, create a remote, or push.

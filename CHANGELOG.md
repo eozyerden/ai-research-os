@@ -105,8 +105,8 @@ addresses are listed in `FRICTION_LOG.md`.
   Git for Windows on Windows. It reduces accidents and is not a security
   boundary; `data/README.md` lists what it does not stop.
 * **The pre-commit check and the hook run under `LC_ALL=C`**, so that
-  matching file names does not depend on the computer's locale (a Turkish
-  locale folds `I` to dotless `ı`).
+  matching file names cannot depend on the computer's locale (in a Turkish
+  locale some systems fold `I` to dotless `ı`).
 * **`.gitignore`** also covers dataset formats, LaTeX and Python build files,
   `renv` libraries and Obsidian settings. **`.gitattributes`** fixes line
   endings so that script hashes agree across macOS and Windows.

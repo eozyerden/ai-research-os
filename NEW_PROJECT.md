@@ -46,6 +46,11 @@ The computer must define:
 Neither folder may sit inside a file-sync service such as iCloud Drive,
 OneDrive or Dropbox when it holds a Git repository (`IMPLEMENTATION.md` §7).
 
+R takes both values from the user's `.Renviron` and lets that file replace
+values given on the command line. To try the script without touching the
+real locations, set the two variables to temporary folders and run it with
+`Rscript --no-environ`.
+
 ## 4. Run the Script
 
 From this framework repository:
