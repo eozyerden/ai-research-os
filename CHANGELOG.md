@@ -16,11 +16,15 @@ addresses are listed in `FRICTION_LOG.md`.
   current.
 * **`STATE.md` is rewritten in place, never appended to.** Stacked dated
   status sections drift apart.
+* **`WORKLOG.md` is the dated record of the work**: append-only entries that
+  say what was attempted, what worked, what failed and why, with pointers to
+  decisions. A state file that is rewritten in place cannot hold that, and
+  the Git history of one file is not a log anyone reads.
 * **Decisions are one register, `decisions/DECISIONS.md`**, with long
   reasoning kept in plans. One file per decision is more bookkeeping than
   real work sustains.
-* **`sessions/` and the checkpoint template are removed.** `STATE.md` does
-  that job.
+* **`sessions/` and the checkpoint template are removed.** `STATE.md` and
+  `WORKLOG.md` do that job with two files instead of one file per session.
 * **New project `README.md`** with a folder map, the steps for a new
   computer, and the session rhythm.
 

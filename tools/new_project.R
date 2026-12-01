@@ -108,7 +108,8 @@ built <- tryCatch({
       stop("could not copy ", f)
     }
   }
-  for (f in c("PROJECT.md", "STATE.md", "README.md", file.path("R", "00_setup.R"))) {
+  for (f in c("PROJECT.md", "STATE.md", "WORKLOG.md", "README.md",
+              file.path("R", "00_setup.R"))) {
     path <- file.path(dest, f)
     con <- file(path, open = "rb")
     text <- readLines(con, warn = FALSE)

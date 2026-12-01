@@ -35,7 +35,7 @@ files do not refer to files here. When working inside a project, read:
    it and adds the Project Steward role);
 2. `PROJECT.md` — the stable configuration;
 3. `STATE.md` — where the project stands, and the documents it names as
-   authoritative.
+   authoritative. `WORKLOG.md` is the dated record of how it got there.
 
 ## Authority
 

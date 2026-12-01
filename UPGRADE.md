@@ -65,13 +65,21 @@ If scripts already write individual records somewhere under `output/`, add
 those paths to `.gitignore` if they are not there, and write new ones under
 `output/rowlevel/`.
 
-### Step 3 — State file discipline
+### Step 3 — State file and work log
 
-If the state file has grown by stacking dated sections, rewrite it once into
+Copy `WORKLOG.md` and start it today. Do not reconstruct earlier entries from
+memory.
+
+If the state file has grown by stacking dated sections, move those sections
+into `WORKLOG.md` unchanged, under a heading that says where they came from:
+they are the record of the work so far. Then rewrite the state file once into
 the shape of the template's `STATE.md`: one description of the present, each
-fact stated once. The old version stays in Git history. While doing this,
-check every "still open" item against the plans and the decision register;
-stacked sections tend to list as open what was decided later.
+fact stated once. While doing this, check every "still open" item against the
+plans and the decision register; stacked sections tend to list as open what
+was decided later.
+
+Session files in `sessions/`, if any were written, stay where they are or are
+moved into `WORKLOG.md` the same way. Do not delete them.
 
 ### Step 4 — Decision register
 
@@ -129,8 +137,8 @@ are.
 
 ### Step 9 — Tidy up
 
-* Delete `sessions/` and `.research-os/templates/CHECKPOINT_TEMPLATE.md` if
-  they were never used.
+* Delete `sessions/` if it is empty, and
+  `.research-os/templates/CHECKPOINT_TEMPLATE.md`.
 * Add the project `README.md` from the template and adjust its folder map to
   the folders the project really has.
 * Change the "Research OS version" line in `PROJECT.md` to the new version,

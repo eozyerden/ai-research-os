@@ -8,8 +8,8 @@ the repository alone.
 
 Rules for this file:
 
-* Rewrite sections in place. Do not append dated status sections; the
-  history of this file is in Git.
+* Rewrite sections in place. Do not append dated status sections; the dated
+  record of the work is `WORKLOG.md`.
 * State each fact once. If something is decided, move it out of "open".
 * Point to files instead of restating their content or their numbers.
 * Keep it short enough to read in a few minutes.

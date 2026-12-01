@@ -17,6 +17,7 @@ Before substantial work, read in this order:
 1. `PROJECT.md` — stable configuration: the project, data rules, AI settings.
 2. `STATE.md` — where the project stands now and what comes next.
 3. The documents `STATE.md` names as authoritative.
+4. `WORKLOG.md`, latest entries — when the history of a question matters.
 
 The repository is the project's memory. If the conversation, another agent's
 summary and the repository disagree, say so before acting.
@@ -111,6 +112,7 @@ Keep visible what was fixed before results were seen and what came after.
 |---|---|---|
 | Stable project configuration | `PROJECT.md` | Edit rarely |
 | Current state and next actions | `STATE.md` | Rewrite in place; never append dated sections |
+| What was tried, what failed and why | `WORKLOG.md` | Append a dated entry; never edit earlier entries |
 | Decisions | `decisions/DECISIONS.md` | One row per decision; long reasoning in a plan or a separate decision record |
 | Designs and analysis plans | `plans/` | Committed before the analysis they govern |
 | Results memos and research notes | `research/` | Point to outputs; do not restate numbers from memory |
@@ -118,9 +120,9 @@ Keep visible what was fixed before results were seen and what came after.
 | Consequential AI involvement | `ai_usage/LOG.md` | One row per piece of work |
 
 Dated files are named `YYYY-MM-DD-short-name.md`. Record templates are in
-`.research-os/templates/`. After substantial work, update `STATE.md` so that
-a fresh session with no memory of this one can continue from the repository
-alone.
+`.research-os/templates/`. After substantial work, update `STATE.md` and
+append an entry to `WORKLOG.md`, so that a fresh session with no memory of
+this one can continue from the repository alone.
 
 ## 10. Git
 

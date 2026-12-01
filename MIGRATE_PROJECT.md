@@ -308,6 +308,9 @@ Write the project's `STATE.md` so that it records:
 * replication status;
 * immediate next actions.
 
+Start `WORKLOG.md` with an entry for the migration: what was brought over,
+what was tried, and what could not be traced.
+
 ## 18. Git Initialization
 
 Initialize the migrated project as its own Git repository.

@@ -25,11 +25,12 @@ design to work and which of them are still unverified.
 
 ## Keeping State Current
 
-You maintain `STATE.md`. After substantial work, and before relying on
-context compression or starting a new session, rewrite the affected sections
-so they describe the present: what is done, what is decided, what is open,
-which files matter, what comes next. Change `PROJECT.md` only when the
-project's configuration changes.
+You maintain `STATE.md` and `WORKLOG.md`. After substantial work, and before
+relying on context compression or starting a new session, rewrite the
+affected sections of `STATE.md` so they describe the present (what is done,
+decided and open, which files matter, what comes next) and append a
+`WORKLOG.md` entry (what was attempted, what worked, what failed and why).
+Change `PROJECT.md` only when the project's configuration changes.
 
 ## Subagents
 

@@ -4,7 +4,8 @@ Research project `{{PROJECT_ID}}`, created from the AI-Mediated Research OS
 template (version {{RESEARCH_OS_VERSION}}).
 
 Start with `PROJECT.md` (what the project is) and `STATE.md` (where it
-stands). AI agents start with `AGENTS.md`.
+stands). `WORKLOG.md` is the dated record of what was tried, what worked and
+what failed. AI agents start with `AGENTS.md`.
 
 ## Folder map
 
@@ -36,6 +37,8 @@ stands). AI agents start with `AGENTS.md`.
 1. **PULL** before editing.
 2. Work; **SAVE** files in the editor.
 3. **COMMIT** each completed unit of work, staging named files.
-4. **PUSH** at the end. Work that is on one computer only is not backed up.
+4. Before the last commit, `STATE.md` describes the present and `WORKLOG.md`
+   has an entry for the session.
+5. **PUSH** at the end. Work that is on one computer only is not backed up.
 
 Never edit the project on two computers without synchronizing in between.
