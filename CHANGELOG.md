@@ -91,6 +91,16 @@ addresses are listed in `FRICTION_LOG.md`.
 * **Pre-commit check** (`.githooks/pre-commit`) refuses data folders, dataset
   file formats and large files; researcher-approved exceptions are listed in
   `.githooks/data-exceptions`.
+* **A Claude Code hook, `.claude/hooks/data_guard.sh`,** blocks Edit and
+  Write under `data/` and under `RESEARCH_DATA_ROOT`, and, unless the level
+  is `FULL`, Read of row-level output and of the data root and shell
+  commands that name `output/rowlevel`. An instruction does not stop an
+  accidental tool call. The hook is plain bash: nothing to install on macOS,
+  Git for Windows on Windows. It reduces accidents and is not a security
+  boundary; `data/README.md` lists what it does not stop.
+* **The pre-commit check and the hook run under `LC_ALL=C`**, so that
+  matching file names does not depend on the computer's locale (a Turkish
+  locale folds `I` to dotless `ı`).
 * **`.gitignore`** also covers dataset formats, LaTeX and Python build files,
   `renv` libraries and Obsidian settings. **`.gitattributes`** fixes line
   endings so that script hashes agree across macOS and Windows.

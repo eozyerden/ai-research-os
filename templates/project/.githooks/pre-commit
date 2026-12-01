@@ -16,6 +16,11 @@
 # .githooks/data-exceptions, one path or glob pattern per line. A file that
 # matches a line there is not checked.
 
+# Fixed locale: file names are compared byte by byte and letter case is
+# folded the same way on every computer (a Turkish locale folds I to
+# dotless i, so ".RDS" would not match ".rds").
+export LC_ALL=C
+
 max_kb=$(git config --get researchos.maxfilekb)
 case "$max_kb" in
   ''|*[!0-9]*) max_kb=5000 ;;

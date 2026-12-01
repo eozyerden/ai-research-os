@@ -97,9 +97,17 @@ the paper in the same file.
 
 ### Step 6 — Guards
 
-Copy `.githooks/` and `.gitattributes`, and merge the new lines of the
-template `.gitignore` into the project's own (keep the project's existing
-exceptions).
+Copy `.githooks/`, `.gitattributes` and `.claude/hooks/`, merge the new lines
+of the template `.gitignore` into the project's own (keep the project's
+existing exceptions), and merge the `hooks` block of the template
+`.claude/settings.json` into the project's. Copy the "Hooks" section of the
+template `data/README.md`.
+
+* Do Step 2 first. Unless `PROJECT.md` says `AI data access level: FULL`,
+  the Claude Code hook blocks reading of `output/rowlevel/` and of the data
+  folder. If the project keeps individual records elsewhere under `output/`,
+  the hook does not know about them.
+* Run `bash .claude/hooks/data_guard.sh --check` on every computer.
 
 * Run `git config core.hooksPath .githooks` on every computer that has a
   clone.

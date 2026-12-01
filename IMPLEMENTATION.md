@@ -380,6 +380,8 @@ Individual projects may modify this structure.
 
 Keeping data out of Git does not decide what an AI agent sees: when an agent runs code or opens output, whatever is displayed is sent to the AI provider. Each project therefore sets an AI data access level in `PROJECT.md` §3 (`FULL`, `AGGREGATE_ONLY` or `NONE`), after the data's licence or data-use terms have been read. Output that contains individual records is written only under the project's `output/rowlevel/`, which Git ignores.
 
+In Claude Code a hook in the project (`.claude/hooks/data_guard.sh`) blocks the most likely accidental reads and edits of data. It reduces accidents and is not a security boundary; the project's `data/README.md` says what it does not stop.
+
 ---
 
 ## 10. Cross-Platform File Paths

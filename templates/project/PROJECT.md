@@ -61,7 +61,8 @@ instructions then go in `manuscript/journal/`.
 **AI data access level:** [FULL / AGGREGATE_ONLY / NONE]
 
 * `FULL` — agents may read data files and row-level output. Use only for
-  public data.
+  public data. Setting it takes one more step, described in `data/README.md`
+  ("Hooks").
 * `AGGREGATE_ONLY` — agents never see individual records; the researcher
   runs every script that reads the data. Use for licensed or confidential
   data, and whenever the terms have not been read yet.

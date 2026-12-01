@@ -70,7 +70,9 @@ what is committed.
 
 Row-level output of any kind (hand-check extracts, matched samples, listings
 of individual units) is written only under `output/rowlevel/`, through
-`rowlevel_path()`. That folder is ignored by Git.
+`rowlevel_path()`. That folder is ignored by Git. In Claude Code, hooks block
+some of these actions; they catch accidents, are not a security boundary, and
+do not replace these rules (`data/README.md`).
 
 ## 6. Before Working in a Folder
 

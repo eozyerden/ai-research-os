@@ -23,15 +23,18 @@ package, kept current from the first day. AI agents start with `AGENTS.md`.
 | `manuscript/` | Manuscript source; `journal/` for the chosen outlet's template and instructions. |
 | `ai_usage/` | Internal log of consequential AI involvement. |
 | `.research-os/templates/` | Templates for decision records and review reports. |
-| `.claude/` | Claude Code settings, and `rules/`: short reminders that load when an R script or a file in `literature/`, `manuscript/` or `verification/` is opened. |
+| `.claude/` | Claude Code settings; `rules/`: short reminders that load when an R script or a file in `literature/`, `manuscript/` or `verification/` is opened; `hooks/data_guard.sh`: blocks accidental reads and edits of data (see `data/README.md`). |
 
 ## On a new computer
 
-1. Clone the repository.
+1. Clone the repository. On Windows, Git for Windows is required: the
+   pre-commit check and the Claude Code hook run in its Git Bash.
 2. Run `git config core.hooksPath .githooks` inside it (enables the
    pre-commit check; needed once per clone).
 3. Set `RESEARCH_DATA_ROOT` for R (see `.Renviron.example`).
-4. If the project uses `renv`: `Rscript -e "renv::restore()"`.
+4. Run `bash .claude/hooks/data_guard.sh --check` and confirm that it shows
+   the data folder and the AI data access level you expect.
+5. If the project uses `renv`: `Rscript -e "renv::restore()"`.
 
 ## Every session
 
