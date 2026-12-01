@@ -20,9 +20,14 @@ The gate is the `status` field at the top of each note:
 
 The researcher changes `reading` to `read`. An AI agent never does.
 
-When an agent writes a synthesis it cites notes by citekey, keeps the
-researcher's own words apart from its inferences, and marks every claim that
-should be checked against the original paper.
+An agent does not invent citations and does not treat model memory as
+bibliographic evidence. A reference it cannot point to in `trusted/` is a
+lead to be checked, and is presented as one.
+
+When an agent writes a synthesis, or manuscript text that cites a paper, it
+cites notes by citekey, keeps the researcher's own words apart from its
+inferences, and marks every claim that should be checked against the original
+paper.
 
 ## From Zotero to a note
 

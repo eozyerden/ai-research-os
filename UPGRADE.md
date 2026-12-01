@@ -32,14 +32,19 @@ Ordered from cheapest to most involved. Paths on the left are in
 
 ### Step 1 — Agent instructions (about ten minutes)
 
-Replace the project's `AGENTS.md` and `CLAUDE.md` with the new ones.
+Replace the project's `AGENTS.md` and `CLAUDE.md` with the new ones, and copy
+`.claude/rules/`.
 
-Then make three things true, because the new instructions rely on them:
+Then make four things true, because the new instructions rely on them:
 
+* **The READMEs the instructions point to exist.** `AGENTS.md` §6 sends the
+  agent to `R/README.md`, `literature/README.md` and
+  `verification/README.md` for the rules that are no longer in `AGENTS.md`
+  itself. Copy all three in this step, even if Steps 7 and 8 are done later.
 * **A state file exists under the name the instructions use.** If the project
   already keeps its current state in a file with another name, either rename
-  it to `STATE.md` or change the file name in `AGENTS.md` §2 and §11 and
-  `CLAUDE.md` §3. Do not keep two state files.
+  it to `STATE.md` or change the file name in `AGENTS.md` §2 and §9 and in
+  `CLAUDE.md`. Do not keep two state files.
 * **`PROJECT.md` carries the settings the instructions read**: the AI data
   access level (Step 2) and the commit setting (new template `PROJECT.md`
   §6). Adding these few lines to the existing file is enough; rewriting the
@@ -102,8 +107,8 @@ exceptions).
 ### Step 7 — R conventions for new code
 
 Copy `R/00_setup.R` (set `PROJECT_ID` in it), `R/run_all.R`,
-`R/_script_template.R`, `R/README.md`, `R/lib/README.md` and
-`.Renviron.example`.
+`R/_script_template.R`, `R/lib/README.md` and `.Renviron.example`
+(`R/README.md` was copied in Step 1).
 
 * New scripts start from `_script_template.R`.
 * If the project keeps scripts in subfolders, `run_all.R` does not see them;
@@ -117,9 +122,10 @@ Copy `R/00_setup.R` (set `PROJECT_ID` in it), `R/run_all.R`,
 
 ### Step 8 — Literature
 
-Copy `literature/README.md`, `READING_CODES.md` and
-`zotero-note-template.md` if the project's reading notes are to live in the
-repository. Existing discovery and synthesis files stay where they are.
+Copy `READING_CODES.md` and `zotero-note-template.md` if the project's
+reading notes are to live in the repository (`literature/README.md` was
+copied in Step 1). Existing discovery and synthesis files stay where they
+are.
 
 ### Step 9 — Tidy up
 

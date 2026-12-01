@@ -29,6 +29,16 @@ addresses are listed in `FRICTION_LOG.md`.
 * **`AGENTS.md` is the single source of the rules; `CLAUDE.md` imports it**
   and adds only the Project Steward role. The escalation list existed in five
   places and the verification order in three, with differences.
+* **The instructions loaded in every session are at most 200 lines**
+  (`AGENTS.md` plus `CLAUDE.md`). The Claude Code documentation gives 200
+  lines as the target; the first draft of this version had 344. `AGENTS.md`
+  keeps what every session needs. The rules for R code, literature and
+  verification are in `R/README.md`, `literature/README.md` and the new
+  `verification/README.md`, each stated in one place, and `AGENTS.md` §6
+  points to them.
+* **Path-scoped rules in `.claude/rules/`** point Claude Code to the same
+  READMEs when it opens an R script or a file in `literature/`,
+  `manuscript/` or `verification/`. They contain no rule text of their own.
 * **The project is self-contained.** Template files no longer refer to
   `PRINCIPLES.md` or `PROFILE.md`, which are not copied into a project.
 * **The instructions now name the folders** for record templates and for the
@@ -49,8 +59,8 @@ addresses are listed in `FRICTION_LOG.md`.
 ### Chronology
 
 * **Design before outcome, `post_result_` after.** The rule and the file-name
-  prefix are now in `AGENTS.md` §8 and `R/README.md`; the decision register
-  records whether a decision came before or after results.
+  prefix are now in `AGENTS.md` §8; the decision register records whether a
+  decision came before or after results.
 
 ### Data and AI
 

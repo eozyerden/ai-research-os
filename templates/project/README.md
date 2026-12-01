@@ -17,10 +17,11 @@ stands). AI agents start with `AGENTS.md`.
 | `decisions/` | `DECISIONS.md`, the register of decisions, and any long decision records. |
 | `research/` | Results memos, institutional notes, data-provenance notes. |
 | `literature/` | `discovery/` (unread candidates), `trusted/` (notes on papers the researcher has read), `synthesis/` (built on trusted notes only). See `literature/README.md`. |
-| `verification/` | Reviews and checks: `technical/` (code and numbers), `methods/` (design and inference), `independent/` (another model or implementation). |
+| `verification/` | Reviews and checks: `technical/`, `methods/`, `independent/`. See `verification/README.md`. |
 | `manuscript/` | Manuscript source; `journal/` for the chosen outlet's template and instructions. |
 | `ai_usage/` | Internal log of consequential AI involvement. |
 | `.research-os/templates/` | Templates for decision records and review reports. |
+| `.claude/` | Claude Code settings, and `rules/`: short reminders that load when an R script or a file in `literature/`, `manuscript/` or `verification/` is opened. |
 
 ## On a new computer
 

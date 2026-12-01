@@ -29,8 +29,8 @@ which reads `RESEARCH_DATA_ROOT`. No Mac or Windows paths in code.
 
 - Aggregate results (tables of counts and estimates) are written under
   `output/` and tracked.
-- Individual records, in any form, are written only under `output/rowlevel/`,
-  which Git ignores.
+- Individual records never enter the repository. Where scripts write them
+  and who may open them is in `AGENTS.md` §5.
 - A small public aggregate file may be tracked under `data/` if the
   researcher decides so. That takes two entries, each with a comment giving
   the reason: an exception in `.gitignore` and a line in
@@ -39,8 +39,8 @@ which reads `RESEARCH_DATA_ROOT`. No Mac or Windows paths in code.
 ## Before the first analysis
 
 Read the licence or data-use terms and record in `PROJECT.md` §3 what they
-require, then set the AI data access level there. Until that is done the
-level is `AGGREGATE_ONLY`.
+require, then set the AI data access level there. What applies until that is
+done is in `AGENTS.md` §5.
 
 Confidential or restricted data may require a different storage arrangement
 defined by the individual project.

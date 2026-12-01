@@ -1,5 +1,7 @@
 # R Code Conventions
 
+Read this before writing, changing or running R code in this project.
+
 ## Layout
 
 | File or folder | Role |
@@ -16,6 +18,9 @@ Run everything from the project root:
 Rscript R/03_primary.R
 Rscript R/run_all.R
 ```
+
+The project runs on macOS and Windows. Use `Rscript` (`Rscript.exe` on
+Windows; plain `R` is an alias for something else in PowerShell).
 
 ## Rules
 
@@ -34,13 +39,17 @@ Rscript R/run_all.R
    the script exit with an error after the record is written.
 4. **Commit the script before the run that counts.** Then `code_committed` is
    `true` and the results memo can cite script, hash and commit.
-5. **Chronology in file names.** Output produced because of something seen in
-   earlier results is named `post_result_...`. Everything else implements a
-   design that was committed in `plans/` beforehand.
-6. **Individual records stay in `output/rowlevel/`.** That folder is ignored
-   by Git. Tables of counts and estimates go in the normal output folders.
-7. **Joins on Turkish text use `tr_key()`**, and every merge reports the
-   number of unmatched rows on each side.
+5. **Chronology is `AGENTS.md` §8.** It is what `run_start(design = ...)` and
+   the `post_result_` file-name prefix are for.
+6. **Individual records are written through `rowlevel_path()`.** Where they
+   go and who may open them is `AGENTS.md` §5. Tables of counts and estimates
+   go in the normal output folders.
+7. **Merges are checked.** Before an important merge or transformation, check
+   identifiers, duplicates, missingness and expected row counts. After every
+   merge, report how many rows did not match on each side. When joining on
+   Turkish text (province, district, institution or programme names), build
+   the key with `tr_key()`; dotted and dotless I otherwise drop rows without
+   an error.
 8. **A script that has produced reported results is frozen.** Do not edit it
    afterwards; write a new numbered script. Its recorded hash is what ties
    the reported numbers to the code.
