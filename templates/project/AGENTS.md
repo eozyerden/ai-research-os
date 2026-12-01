@@ -66,7 +66,8 @@ or unclear, treat it as `AGGREGATE_ONLY` and ask.
 
 Anything shown to an AI agent leaves this computer. A rule that data must not
 be shared with third parties therefore applies to what you read, not only to
-what is committed.
+what is committed. If the AI account lines in `PROJECT.md` §6 are blank and
+the data is not public, ask before reading any data or row-level output.
 
 Row-level output of any kind (hand-check extracts, matched samples, listings
 of individual units) is written only under `output/rowlevel/`, through

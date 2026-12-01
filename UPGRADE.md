@@ -61,6 +61,11 @@ in `PROJECT.md` what they require, and set the level: `FULL`,
 `AGGREGATE_ONLY` or `NONE` (new template `PROJECT.md` §3; behaviour in
 `AGENTS.md` §5). Enter the decision in the decision register.
 
+Add the three AI account lines from the new template `PROJECT.md` §6 (account
+type, whether model-training use is switched off, date checked) and fill them
+in after looking at the account. While they are blank and the data is not
+public, the new `AGENTS.md` tells the agent to ask before reading data.
+
 If scripts already write individual records somewhere under `output/`, add
 those paths to `.gitignore` if they are not there, and write new ones under
 `output/rowlevel/`.

@@ -19,6 +19,8 @@ Before creating anything, determine:
 * primary statistical software;
 * data sensitivity, and whether the data comes with licence or data-use
   terms;
+* the account the AI tool runs under (consumer plan or commercial terms),
+  whether model-training use is switched off, and when that was last checked;
 * execution mode, and whether the agent or the researcher commits.
 
 Do not require information that is genuinely unknown at project creation. Use
@@ -68,11 +70,14 @@ the four `{{...}}` placeholders in `PROJECT.md`, `STATE.md`, `WORKLOG.md`,
 
 ## 5. Fill In PROJECT.md and STATE.md
 
-Fill in `PROJECT.md` from the information gathered in step 1. Two fields need
-the researcher's explicit answer:
+Fill in `PROJECT.md` from the information gathered in step 1. Three things
+need the researcher's explicit answer:
 
 * **AI data access level** (§3). If the data is licensed or confidential, or
   its terms have not been read yet, the level is `AGGREGATE_ONLY`.
+* **AI account** (§6): account type, whether model-training use is switched
+  off, and the date this was checked. The agent does not fill these in from
+  assumption; if the researcher has not checked, the lines stay blank.
 * **Commits** (§6).
 
 Write the opening `STATE.md`: where things stand, unresolved setup questions,
@@ -103,7 +108,8 @@ Report:
 * external data location;
 * Git status;
 * project language and manuscript format;
-* AI data access level and execution mode;
+* AI data access level, AI account lines (filled in or blank) and execution
+  mode;
 * unresolved setup issues;
 * recommended next action.
 

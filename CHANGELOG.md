@@ -86,6 +86,12 @@ addresses are listed in `FRICTION_LOG.md`.
 * **AI data access level** (`FULL`, `AGGREGATE_ONLY`, `NONE`) in `PROJECT.md`
   §3, with the behaviour for each in `AGENTS.md` §5. Keeping data out of Git
   did not address what an agent sees when code runs.
+* **The AI account is recorded** in `PROJECT.md` §6: consumer plan or
+  commercial terms, whether model-training use is switched off, and the date
+  this was checked. An access level says what an agent may read; it does not
+  say what the provider may do with it. While the lines are blank and the
+  data is not public, `AGENTS.md` §5 tells the agent to ask before reading
+  data or row-level output.
 * **`output/rowlevel/`** is the only place for individual records; ignored by
   Git and denied to Claude Code's file reader in `.claude/settings.json`.
 * **Pre-commit check** (`.githooks/pre-commit`) refuses data folders, dataset

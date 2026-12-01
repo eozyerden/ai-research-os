@@ -140,6 +140,19 @@ wins.
 
 **Pushes:** always on the researcher's go-ahead; at the end of every session.
 
+**AI account type:** [consumer plan / commercial terms (API, Team, Enterprise)]
+
+**Model-training use switched off:** [yes / no / not applicable under commercial terms]
+
+**Account settings checked on:** [YYYY-MM-DD]
+
+What a provider may do with the material an agent reads depends on the
+account the tool runs under: on a consumer plan it can depend on a setting in
+the account, under commercial terms on the contract. Look it up for the
+account actually used on this project, for each AI tool, and record the date.
+Check again when the plan or the tool changes. While these lines are blank,
+`AGENTS.md` §5 says what an agent does.
+
 **AI record:** consequential AI involvement is logged in `ai_usage/LOG.md`.
 That log is internal to this repository.
 
